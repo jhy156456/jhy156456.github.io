@@ -6,17 +6,16 @@ category: "about-me"
 date: 2022-12-02 09:19:11
 tags:
   - Data Scientist
-  - tensorflow
-  - pytorch
-  - Deep Learning
   - Machine Learning
-  - Android
-  - Javascript
-  - React
-  - Node.js
-  - MongoDB
-  - Data Engineer
-  - Sqoop
+  - 수요예측
+  - LLM Agent
+  - LangGraph
+  - RAG
+  - Text-to-SQL
+  - vLLM
+  - FastAPI
+  - Docker
+  - Cloudera
   - Spark
 redirect_from:
   - /about/
@@ -73,6 +72,12 @@ redirect_from:
       <ul class="rs-points">{% for pt in pj.points %}<li>{{ pt }}</li>{% endfor %}</ul>
       {% endif %}
       {% if pj.stack.size > 0 %}<ul class="rs-chips rs-chips--sm">{% for s in pj.stack %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+      {% if pj.posts.size > 0 %}
+      <div class="rs-posts">
+        <span class="rs-posts__label">관련 글</span>
+        <ul>{% for po in pj.posts %}<li><a href="{{ po.url | relative_url }}">{{ po.title }}</a></li>{% endfor %}</ul>
+      </div>
+      {% endif %}
       {% if pj.shots or pj.link %}
       <div class="rs-project__actions">
         {% if pj.shots %}<button class="rs-shots-toggle" type="button" aria-expanded="false">화면 보기 <span>{{ pj.shots.size }}</span></button>{% endif %}

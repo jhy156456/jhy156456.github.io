@@ -1,13 +1,15 @@
 # 소개(이력서) 페이지 데이터 — about.md 가 이 파일을 읽어 그린다. 항목 추가·수정은 여기서만.
+# 프로젝트의 자세한 과정은 블로그 글로 쓰고 posts 에 건다(이력서에는 한 일과 결과만).
 profile:
   name: 정현영
   name_en: Hayden J
-  role: Data Scientist · ML Engineer
-  focus: 방산·항공 MRO 수요예측 · LLM Agent · 데이터 플랫폼
+  role: Data Scientist · ML / LLM Engineer
+  focus: 방산·항공 MRO 수요예측 · 폐쇄망 LLM Agent · 데이터 플랫폼
   summary: >-
-    한화시스템에서 방산·항공 MRO 데이터를 다루며 수요예측 모델 연구부터 서빙·제품화까지
-    끝까지 책임지는 데이터 사이언티스트입니다. 정확도를 숫자로 검증하고, 그 결과를 실제로
-    쓰이는 시스템으로 만드는 일을 합니다. 최근에는 폐쇄망 환경의 LLM Agent를 설계·운영하고 있습니다.
+    한화시스템에서 방산·항공 MRO 데이터를 다루며, 수요예측 모델 연구부터 서빙·제품화까지 맡고 있습니다.
+    정확도는 숫자로 검증하고, 검증한 모델은 실제로 쓰이는 시스템으로 만듭니다.
+    최근에는 폐쇄망에서 도는 LLM Agent를 설계·운영하며, 코딩 에이전트에게 구현을 맡기고
+    시험·리뷰·측정으로 품질을 관리하는 방식으로 일하고 있습니다.
   links:
     - label: GitHub
       url: https://github.com/jhy156456
@@ -22,35 +24,60 @@ skills:
   - group: 머신러닝 · 예측
     items: [간헐수요 예측, 허들 모델, CatBoost, LightGBM, scikit-learn, 시계열(SARIMA·Prophet·LSTM), 합성데이터(SDV), PyTorch, TensorFlow]
   - group: LLM · Agent
-    items: [LangGraph, RAG, Milvus, Rerank, Text-to-SQL, vLLM, Ollama, STT/TTS]
+    items: [LangGraph, Text-to-SQL, 온톨로지, RAG, Milvus, Rerank, vLLM, Ollama, STT/TTS, LLM 평가·측정]
+  - group: AI 활용 개발
+    items: [Claude Code, Codex, 멀티 에이전트 오케스트레이션, 교차 모델 리뷰]
   - group: 백엔드 · MLOps
-    items: [Python, FastAPI, Gunicorn, Spring(Java), Docker, Kubernetes, Airflow, Jenkins]
+    items: [Python, FastAPI, Gunicorn, Spring(Java), Docker Compose, Kubernetes, Airflow, Jenkins]
   - group: 데이터 플랫폼 · DB
     items: [Cloudera CDP, Hadoop(HDFS·Hive·Spark·Oozie), Iceberg, Oracle, MariaDB, MongoDB, PostgreSQL]
   - group: 프론트엔드 · 앱
-    items: [Vue3, Nuxt, React, Android(Kotlin)]
+    items: [Vue3, Nuxt, React, React Native, Android(Kotlin)]
 
 experience:
   - company: 한화시스템
     period: 2019.07 ~ 현재
     role: 데이터 사이언티스트 · 개발자 (방산·항공 MRO)
-    desc: 수요예측 모델 연구·서빙·제품화, LLM Agent, 데이터 플랫폼 운영, 무기체계 운영 프로그램 웹·앱 개발
+    desc: 수요예측 모델 연구·서빙·제품화, 폐쇄망 LLM Agent 설계·운영, 데이터 플랫폼 운영, 무기체계 운영 프로그램 웹·앱 개발
 
 projects:
   # shots 가 있으면 "화면 보기"로 펼친다. kind 는 desktop(브라우저 창) 또는 mobile(폰)
+  # posts 가 있으면 "관련 글"로 건다. url 은 블로그 글 주소(/연/월/일/제목.html)
   - title: 방산 MRO 수요예측 모델 고도화 및 단독 제품화
     period: 2026.06 ~
     tags: [수요예측, 제품화]
     points:
-      - "무기체계 수리부속 수요예측 모델 고도화: 발생 판단(CatBoost 앙상블) → 수량(톱다운 + LightGBM) → 후처리 3단계 허들 모델 설계, 0포함 수량정확도 50.1 → 58.8 (기존 운영 모델 대비 우위, 2024·2025 백테스트)"
-      - "체계별 파이프라인(지상·방공 체계, 군 직접정비·업체정비) 구축 및 업체정비 데이터 결합: 공통품목 품목정확도 +2.3, 수량정확도 +2"
-      - "채점식 기반 수량 결정 규칙(음이항 분포에서 기대 점수 최대 정수 선택) 고안: 수량정확도 두 해 연속 +2 이상, 품목정확도 영향 없음"
-      - "보안 데이터 마스킹 파이프라인 설계(원본 비열람·자동 가드) 및 재고번호 정합·데이터 품질 진단"
-      - "개선 모델을 기존 운영 예측 엔진(FastAPI)에 반영, 이관본과 결과 100% 일치 검증"
-      - "수요예측 단독 시스템(제품) 설계·개발: 엑셀 업로드 → 자동 튜닝 → 예측 → 결과·정확도 화면, MariaDB·Oracle 지원, 국방 공공데이터(KDSIS) API 연동"
-      - "엔진 이중 모드로 기존 시스템 수요예측과 단독 제품을 하나의 엔진으로 통합"
+      - "수리부속 수요예측을 발생 판단(CatBoost 앙상블) → 수량(톱다운 + LightGBM) → 후처리의 3단계 허들 모델로 재설계, 0 포함 수량정확도 50.1 → 58.8 (2024·2025 백테스트, 기존 운영 모델 대비 우위)"
+      - "체계별 파이프라인(지상·방공 체계, 군 직접정비·업체정비) 구축, 업체정비 데이터 결합으로 공통품목 품목정확도 +2.3 · 수량정확도 +2"
+      - "채점식에 맞춘 수량 결정 규칙(음이항 분포에서 기대 점수가 가장 큰 정수 선택) 고안, 수량정확도 두 해 연속 +2 이상 (품목정확도 영향 없음)"
+      - "보안 데이터 마스킹 파이프라인(원본 비열람 · 자동 가드)과 재고번호 정합 · 데이터 품질 진단 체계 구축"
+      - "개선 모델을 운영 예측 엔진(FastAPI)에 반영하고 이관본과 결과 100% 일치 검증, 엔진 이중 모드로 기존 시스템과 단독 제품을 한 엔진으로 통합"
+      - "수요예측 단독 제품 설계·개발: 엑셀 업로드 → 자동 튜닝 → 예측 → 결과·정확도 화면, MariaDB·Oracle 지원, 국방 공공데이터(KDSIS) API 연동"
       - "정비 요청 이력 기반 납품시기 예측 모델 개발"
     stack: [Python, FastAPI, Gunicorn, CatBoost, LightGBM, scikit-learn, pandas, Vue3, Spring(Java), MariaDB, Oracle]
+    posts:
+      - { title: "수요예측에 운용시간 × 포아송 넣어보기", url: /2026/11/03/ml-poisson-exposure-demand.html }
+
+  - title: 군수 AI Agent 고도화 및 폐쇄망 제품화
+    period: 2026.03 ~
+    tags: [LLM, Agent, 제품화]
+    summary: "정비·보급 시스템에 붙는 AI 비서. 문서 질의응답, 자연어 데이터 조회, 업무 접수를 대화 하나로 처리하며, 서로 다른 두 대상 시스템을 한 엔진으로 지원하는 폐쇄망 제품으로 만듦."
+    points:
+      - "LangGraph 오케스트레이터 루프 + 능력 선언(문서 검색 · 데이터 조회 · 업무 처리 · 차트)으로 키워드 라우터를 대체, 기능 추가를 선언만으로 하도록 구조 전환"
+      - "온톨로지(개념 · 매핑 · 상태 · 지표 · 권한) 선언으로 DB·인증 방식이 다른 두 대상 시스템(Oracle / MariaDB)을 한 엔진에서 처리, 대상별 차이는 등록부 · 게이트웨이로 분리"
+      - "Text-to-SQL 가드레일: LLM이 개념 이름으로 SELECT를 쓰면 화면과 같은 조회 범위(CTE)로 감싸고, 선언된 조인만 허용하는 파서 검사 · 0행 시험 실행 · 읽기 전용으로 실행"
+      - "업무 처리: 기존 시스템 화면이 부르는 서버 기능을 동작 정의 하나로 호출(저장된 기록으로 본문 구성, 호출 뒤 재조회, 중복 호출 방지), 정비·부품청구·기술지원 접수를 대화로 처리"
+      - "품질 관리: 체계별 단위 시험 3,400여 개, 기준점 스냅샷 비교, 원 시스템 화면 대조, LLM 판단의 반복 측정 합격선 · 운영 모델 짝 측정"
+      - "로컬 LLM 서빙을 Ollama → vLLM(OpenAI 호환)으로 전환: 생성 속도 21.7 → 74 tok/s, 의도 분류 5.5~7.6초 → 1.4~2.8초"
+      - "사내 V100에서 Gemma 4 26B(4비트) 서빙 최적화: 생성 1토큰 4.2초 → 35 tok/s, 1.7만 토큰 입력 16분 넘게 미완료 → 첫 토큰 7.95초(V100 전용 vLLM 포크 · KV fp16), 8명 동시 응답 13.4 → 7.6초"
+      - "문서 RAG(문서 관리 서비스 · Milvus · Rerank), 역할 기반 문서·기능 권한, 한국어·영어 질의, 음성 질의응답(Whisper STT → 에이전트 → TTS 낭독)"
+      - "폐쇄망 단독 제품 패키징: Docker Compose(MongoDB · Milvus · MinIO · etcd), 이미지 버전 잠금 · 오프라인 설치 스크립트 · 헬스체크, Node.js 등 보안 취약점(CVE) 대응"
+      - "코딩 에이전트(Claude Code · Codex) 중심 개발: 구현 · 교차 리뷰 · 측정 역할 분리, 실수 원장 329건을 시험 · 규칙으로 바꿔 재발 방지"
+    stack: [Python, FastAPI, LangGraph, Gemma, vLLM, Ollama, RAG, Milvus, Rerank, MongoDB, Oracle, MariaDB, Nuxt(Vue3), Docker Compose]
+    posts:
+      - { title: "코딩 에이전트와 두 달 반, 실수 329건을 장부에 적어 보니", url: /2026/12/21/coding-agent-mistake-ledger.html }
+      - { title: "폐쇄망 Docker Compose 제품 하루 운영기", url: /2026/12/21/closed-network-compose-ops.html }
+      - { title: "Orca 워크스페이스 · 멀티 에이전트 오케스트레이션 정리", url: /2026/11/30/orca-workspace-orchestration.html }
 
   - title: Fitory — 운동 기록 앱
     period: 2026.05 ~
@@ -59,10 +86,10 @@ projects:
     link_label: 웹에서 열기
     summary: "헬스장에서 세트를 빠르게 기록하고, 쌓인 기록으로 다음 운동을 추천받고, 친구 크루와 서로 응원하는 운동 기록 앱. 기획·디자인·앱·백엔드·배포를 혼자 맡아 Android(APK)와 웹으로 운영 중."
     points:
-      - "로컬 우선 구조: 기록 원본은 기기(AsyncStorage)에 두고 Firebase RTDB는 계정 백업·복원만 담당, 빈 데이터로 원격 백업을 덮어쓰지 않도록 보호"
+      - "로컬 우선 구조: 기록 원본은 기기(AsyncStorage)에 두고 Firebase RTDB는 계정 백업·복원만 담당, 빈 데이터가 원격 백업을 덮어쓰지 않게 보호"
       - "운동 라이브러리 1,757개: 초성 검색, 부위·장비·브랜드 필터, 머신 브랜드별 카탈로그(원판식·핀식 구분), 앱 업데이트 없이 원격 카탈로그 갱신"
       - "세트 입력·중량 계산(바벨·원판·머신·덤벨, kg/lb), 휴식 타이머, 기록 달력, 기간별 볼륨·부위·근력 성장 통계, 최근 기록 기반 오늘의 부위 추천"
-      - "친구 크루: 피드·댓글·응원·단톡방·챌린지·월간 랭킹을 Firebase 보안 규칙으로 멤버만 접근하게 구성하고 다계정 규칙 테스트 스크립트로 검증"
+      - "친구 크루: 피드·댓글·응원·단톡방·챌린지·월간 랭킹을 Firebase 보안 규칙으로 멤버만 접근하게 구성, 다계정 규칙 시험 스크립트로 검증"
       - "Express(TypeScript) 백엔드: 카카오 → 네이버 폴백 장소 검색 프록시, 크루 푸시(FCM) 발송 전 ID 토큰·멤버십 검증, 라우트별 rate limit, Render 자동 배포"
     stack: [React Native, Expo, TypeScript, Zustand, React Navigation, Firebase Auth·RTDB·Storage, FCM, Express, Render, Firebase Hosting]
     shots:
@@ -89,19 +116,15 @@ projects:
       - { src: /assets/images/resume/blog-mobile-post.png, kind: mobile, caption: 모바일 글 · 목차 }
       - { src: /assets/images/resume/blog-mobile-end.png, kind: mobile, caption: 모바일 글 하단 }
 
-  - title: 군수 AI Agent 고도화 및 폐쇄망 제품화
-    period: 2026.03 ~
-    tags: [LLM, Agent]
+  - title: 한화에어로스페이스 수요예측 시스템 구축
+    period: 2025.08 ~ 2025.11
+    tags: [수요예측, 항공]
     points:
-      - "LangGraph 기반 계층형 멀티 에이전트 설계: 오케스트레이터가 문서 검색·데이터 분석·업무 처리 전문 에이전트(하위 그래프)를 호출, 계획(Planner) → 실행(Executor) → 답변 생성 SSE 스트리밍"
-      - "문서 RAG: 문서 관리·인덱싱 서비스(Studio), 벡터 DB(Milvus), 재순위(Rerank) 서버 구성"
-      - "데이터 분석 에이전트: 자연어 → SQL 생성(Text-to-SQL), 조회 범위·조인·읽기 전용 가드레일과 결과 숫자 대조 검증, 온톨로지(자산·품목·정비·재고 개념) 기반 의미 계층 설계"
-      - "업무 처리 에이전트: 기술지원·정비·부품청구 접수 워크플로를 대화로 처리(기존 MRO 시스템 API 연동), LLM 판단 기반 되묻기"
-      - "로컬 LLM 서빙: Ollama ↔ vLLM(OpenAI 호환) 전환 구조, Gemma 4 모델 서빙 최적화(생성 속도 21.7 → 74 tok/s, 의도 분류 5.5~7.6초 → 1.4~2.8초)"
-      - "폐쇄망 단독 제품 패키징: Docker Compose(MongoDB·Milvus·MinIO·etcd) 구성, 이미지 버전 관리·오프라인 설치 스크립트(Windows/Linux)·헬스체크, 보안 취약점(CVE) 대응"
-      - "역할 기반 권한 관리: 사용자 권한에 따라 검색 가능한 문서·사용 가능한 기능 분리, 한국어·영어 질의 지원"
-      - "음성 질의응답: Whisper STT(언어 자동 감지) → 에이전트 → TTS 답변 낭독(PCM 스트리밍), Nuxt(Vue3) 채팅 화면 개발"
-    stack: [Python, FastAPI, LangGraph, Gemma, vLLM, Ollama, RAG, Milvus, Rerank, MongoDB, MinIO, Nuxt(Vue3), Docker Compose]
+      - "항공기 엔진(F404) 정비 부품 소모실적 10년치로 수요예측 모델 개발"
+      - "원/달러 환율 · 산업생산지수 · KOSPI 등 외부 경제지표를 다변량 변수로 결합, 결측률 기반 변수 자동 선택"
+      - "SDV(Gaussian Copula · CTGAN) 합성데이터로 간헐수요 품목의 학습 데이터 증강"
+      - "대체품 이력 반영 및 품목별 최적 모델 자동 선택"
+    stack: [Python, pandas, scikit-learn, SDV, FRED API]
 
   - title: 데이터 분석 플랫폼 전환 및 운영
     period: 2025.07 ~
@@ -110,25 +133,15 @@ projects:
       - "Cloudera on-premises(CDP) 기반 데이터 분석 플랫폼 전환 및 운영, Cloudera 관리자 자격 취득"
     stack: [Cloudera, CDP, CAI, HDFS, YARN, Hive, Oozie, Spark]
 
-  - title: 한화에어로스페이스 수요예측 시스템 구축
-    period: 2025.08 ~ 2025.11
-    tags: [수요예측, 항공]
-    points:
-      - "항공기 엔진(F404) 정비 부품 소모실적(10년치) 기반 수요예측 모델 개발"
-      - "원/달러 환율·산업생산지수·KOSPI 등 외부 경제지표를 다변량 변수로 결합, 결측률 기반 변수 자동 선택"
-      - "SDV(Gaussian Copula·CTGAN) 합성데이터로 간헐수요 품목 학습 데이터 증강"
-      - "대체품 이력 반영 및 품목별 최적 모델 자동 선택"
-    stack: [Python, pandas, scikit-learn, SDV, FRED API]
-
   - title: MRO AI Agent 1차 구축 (정비 절차 질의응답)
     period: 2025.05 ~ 2025.08
     tags: [LLM, RAG, 음성]
     points:
-      - "MRO 웹 플랫폼에 붙는 AI 비서 1차 버전 구축: 정비사가 정비 절차·점검 방법을 자연어로 물으면 기술교범 문서에서 답을 찾아 응답"
-      - "문서 RAG 파이프라인: 기술교범 문서를 청크 단위로 인덱싱하고, 질의와 유사한 문서 구간을 찾아 답변과 함께 출처 문서·위치를 제시해 현장에서 원문을 바로 확인 가능하게 함"
-      - "폐쇄망 제약 대응: 외부 API 없이 Ollama 로컬 LLM으로 서빙, Docker 컨테이너로 서버·노트북 동일 구성 배포"
-      - "현장 음성 질의: 손을 쓰기 어려운 정비 현장을 위해 STT(음성→질의)·TTS(답변 낭독) 기능을 채팅 흐름에 통합"
-      - "Node.js 백엔드·MongoDB, Vue3 채팅 화면 개발 — 이후 2026년 멀티 에이전트·폐쇄망 제품화(위 항목)의 기반이 됨"
+      - "MRO 웹 플랫폼에 붙는 AI 비서 1차 버전: 정비사가 정비 절차·점검 방법을 자연어로 물으면 기술교범에서 답을 찾아 응답"
+      - "문서 RAG: 기술교범을 청크 단위로 인덱싱하고, 답변과 함께 출처 문서·위치를 보여 줘 현장에서 원문을 바로 확인하게 함"
+      - "폐쇄망 제약 대응: 외부 API 없이 Ollama 로컬 LLM으로 서빙, Docker로 서버·노트북을 같은 구성으로 배포"
+      - "손을 쓰기 어려운 정비 현장을 위해 STT(음성 → 질의) · TTS(답변 낭독)를 채팅 흐름에 통합"
+      - "Node.js 백엔드 · MongoDB · Vue3 채팅 화면 개발 — 2026년 멀티 에이전트·폐쇄망 제품화(위 항목)의 기반"
     stack: [Ollama, RAG, STT/TTS, Node.js, MongoDB, Vue3, Docker]
 
   - title: 대한항공 수요예측 시스템 구축
@@ -143,7 +156,7 @@ projects:
     points:
       - "Red Hat Linux 기반 개발·운영 서버 구축"
       - "도커 드라이버로 쿠버네티스 클러스터 설치 및 IP-Route 테이블 최적화"
-      - "프로그램별 유저 권한 분리로 보안 정책 수립"
+      - "프로그램별 사용자 권한 분리로 보안 정책 수립"
       - "Jira 컨테이너 배포 및 운영"
     stack: [Red Hat Linux, Nginx, Docker, Kubernetes, Jenkins, Jira]
 
@@ -151,21 +164,18 @@ projects:
     period: 2024.02 ~
     tags: [수요예측, MLOps]
     points:
-      - "정기·비정기·단종 수요예측 엔진 개발: 품목별로 단변량(ElasticNet·Prophet·SARIMAX·RNN·GRU·LSTM)·다변량(Lasso·LassoLars·OMP) 후보 모델을 검증 RMSE로 자동 선택, 이력이 짧은 품목은 MTBF 기반 예측"
-      - "고장 수요(수리부속·외주정비)와 자재 수요 분리, BOM 전개로 자재 소요 산출, 비정기 예측의 제외 부대·기간 처리"
-      - "운용시간·기상 데이터 등 다변량 변수 결합 및 결측 변수 자동 필터링"
-      - "Python 예측 모델을 Docker 이미지로 컨테이너라이징 및 K8s 배포"
-      - "Airflow DAG로 학습·재학습 파이프라인 자동화"
-      - "FastAPI + Gunicorn API 서버 성능 튜닝"
-      - "Iceberg 기반 데이터 버저닝·스키마 관리"
+      - "정기·비정기·단종 수요예측 엔진 개발: 품목별로 단변량(ElasticNet · Prophet · SARIMAX · RNN · GRU · LSTM) · 다변량(Lasso · LassoLars · OMP) 후보를 검증 RMSE로 자동 선택, 이력이 짧은 품목은 MTBF 기반 예측"
+      - "고장 수요(수리부속 · 외주정비)와 자재 수요 분리, BOM 전개로 자재 소요 산출, 비정기 예측의 제외 부대·기간 처리"
+      - "운용시간 · 기상 데이터 등 다변량 변수 결합 및 결측 변수 자동 필터링"
+      - "예측 모델을 Docker 이미지로 만들어 K8s 배포, Airflow DAG로 학습·재학습 자동화"
+      - "FastAPI + Gunicorn API 서버 성능 튜닝, Iceberg 기반 데이터 버저닝·스키마 관리"
     stack: [Kubernetes, Docker, Airflow, Python, FastAPI, Gunicorn, Iceberg]
 
   - title: 무기체계 운영 프로그램 앱 개발
     period: 2023.10 ~ 2024.02
     tags: [앱]
     points:
-      - "웹/앱 하이브리드 개발"
-      - "Pure JS·HTML 하이브리드 프론트엔드 및 Kotlin Android 네이티브 모듈 개발"
+      - "웹/앱 하이브리드 구조: Pure JS · HTML 프론트엔드와 Kotlin Android 네이티브 모듈 개발"
       - "Spring(Java) 백엔드 REST API 설계·구현"
     stack: [JavaScript, HTML, Android(Kotlin), Spring(Java)]
 
@@ -173,36 +183,34 @@ projects:
     period: 2023.04 ~ 2023.09
     tags: [웹]
     points:
-      - "MRO 분석, 수요예측, 단종관리 3개 모듈 총 30개 화면 개발"
-      - "각 화면에 맞는 Spring 서버 개발"
-      - "화면에 필요한 데이터 추출을 위한 Oracle 쿼리 작성"
-      - "자재의 고장을 예측하고 필요한 수량을 예측하는 수요예측 모델 개발"
+      - "MRO 분석 · 수요예측 · 단종관리 3개 모듈 30개 화면과 화면별 Spring 서버 개발"
+      - "화면 데이터 추출용 Oracle 쿼리 작성"
+      - "자재 고장과 필요 수량을 예측하는 수요예측 모델 개발"
     stack: [Nexacro, Spring(Java), JavaScript, HTML, Oracle]
 
   - title: 자재 재고 예측 프로젝트
     period: 2022.10 ~ 2023.01
     tags: [예측]
     points:
-      - "예측을 위한 시계열 모델링 (SARIMA·선형회귀)"
-      - "RNN, LSTM, GRU 등 딥러닝 시계열 예측 모델 적용"
-      - "데이터 시각화를 위한 Superset BI"
-      - "객체 지향 중심의 파이썬 프로젝트로 수행"
+      - "시계열 모델링(SARIMA · 선형회귀)과 딥러닝 시계열 모델(RNN · LSTM · GRU) 적용"
+      - "Superset BI로 예측 결과 시각화"
+      - "객체 지향 구조의 파이썬 프로젝트로 수행"
     stack: [FastAPI, Vue.js, PostgreSQL, SARIMA, 선형회귀]
 
   - title: 사내 MSA 교육 강의
     period: 2022.07
     tags: [교육]
     points:
-      - "클라우드 환경에서의 MSA를 적용한 애플리케이션 구축 및 개발 강의"
-      - "Kafka·Kubernetes·Docker·AWS 기반 MSA 실습 시나리오 제작"
+      - "클라우드 환경에서 MSA를 적용한 애플리케이션 구축·개발 강의"
+      - "Kafka · Kubernetes · Docker · AWS 기반 MSA 실습 시나리오 제작"
     stack: [Kafka, Kubernetes, Docker, AWS]
 
   - title: 태양광 발전량 예측 프로젝트
     period: 2022.04 ~ 2022.10
     tags: [예측]
     points:
-      - "태양광 발전량 데이터를 이용한 익일 발전량 예측 (논문으로 발표)"
-      - "객체 지향 중심의 파이썬 프로젝트로 수행"
+      - "태양광 발전량 데이터로 익일 발전량 예측 (아래 논문으로 발표)"
+      - "객체 지향 구조의 파이썬 프로젝트로 수행"
     stack: [LSTM, LightGBM, XGBoost, GradientBoost]
 
   - title: 데이팅 모바일 앱
