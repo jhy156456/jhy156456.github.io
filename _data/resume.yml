@@ -144,10 +144,15 @@ projects:
       - "Node.js 백엔드 · MongoDB · Vue3 채팅 화면 개발 — 2026년 멀티 에이전트·폐쇄망 제품화(위 항목)의 기반"
     stack: [Ollama, RAG, STT/TTS, Node.js, MongoDB, Vue3, Docker]
 
-  - title: 대한항공 수요예측 시스템 구축
+  - title: 대한항공 무인기 PBL 유지관리 시스템 구축
     period: 2025.01 ~ 2025.04
-    tags: [수요예측, 항공]
-    points: []
+    tags: [MRO, 항공, PBL]
+    points:
+      - "RAM 현황: 운영 · 야전정비 이력과 연계해 가동률 · MTBF(달력 / 운용시간 기준) · MDT 산출, 품목 → 체계 MTBF 최신화 구조 구현"
+      - "운영유지비용: CBS(비용분류체계) 기반 비용 추정식 관리 · 산출, 연도별 비용 대비 가동률 효과분석 화면"
+      - "MRO 분석: 다빈도 고장품목 · 장기소요품목 분석, FRACAS 신뢰성관리(고장원인 · 조치결과 관리)를 PBL 사업에 맞게 구축"
+      - "기술회보 이력 관리, 체계안전성 평가(Mishap Rate 추이), 주기교환품목 교환 도래시기 관리"
+      - "기존 TOMMS 수요예측 기능을 재사용해 적용, 2026.11 운영 지원으로 수요예측 신규 모델 적용"
     stack: []
 
   - title: 리눅스 서버 구축
@@ -216,8 +221,12 @@ projects:
   - title: 데이팅 모바일 앱
     period: 2021.01 ~ 2021.12
     tags: [앱]
-    points: []
-    stack: [React Native, Redux, Spring Boot, MySQL]
+    points:
+      - "React Native · Redux로 iOS · Android 공통 로직 구현, 화면 전환 · 데이터 갱신 시 상태 불일치 해결"
+      - "Spring Boot · MySQL REST API 서버 구축"
+      - "푸시 알림 스케줄러, 매칭 알고리즘, 소켓 기반 실시간 채팅 개발"
+      - "Fastlane · 셸 스크립트로 빌드 · 서명 · 버전 관리 자동화"
+    stack: [React Native, Redux, Spring Boot, MySQL, Fastlane]
 
   - title: 쇼핑몰-공장 관리자 페이지 개발
     period: 2020.01 ~ 2020.12
@@ -229,13 +238,14 @@ projects:
     stack: [React, Redux, Material-UI, Node.js, GraphQL, MySQL, AWS]
 
   - title: 증권 모바일 앱 개발
-    period: ""
-    tags: [앱]
+    period: 2019.07 ~ 2022.03
+    tags: [앱, 금융]
     points:
-      - "증권 모바일 앱 개발 및 운영"
+      - "증권사 MTS(Android) 개발 · 운영, 신규 기능에 MVVM + DataBinding 모듈 구조 적용"
+      - "안면인식 로그인 도입: SDK와 인증 서버 토큰 포맷 불일치 해결, 기기별 인식 보정 · 예외 처리"
       - "계좌개설 프로젝트 참여"
-      - "안면인식 서비스 도입"
-    stack: [Android, Java, Kotlin]
+      - "Appium 기반 테스트 자동화 · 배포 자동화(CI/CD) 사내 레벨업 과제 수행"
+    stack: [Android, Java, Kotlin, Appium]
 
 certifications:
   - date: 2026.02
