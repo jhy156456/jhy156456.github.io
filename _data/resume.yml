@@ -68,15 +68,18 @@ projects:
       - "Text-to-SQL 가드레일: LLM이 개념 이름으로 SELECT를 쓰면 화면과 같은 조회 범위(CTE)로 감싸고, 선언된 조인만 허용하는 파서 검사 · 0행 시험 실행 · 읽기 전용으로 실행"
       - "업무 처리: 기존 시스템 화면이 부르는 서버 기능을 동작 정의 하나로 호출(저장된 기록으로 본문 구성, 호출 뒤 재조회, 중복 호출 방지), 정비·부품청구·기술지원 접수를 대화로 처리"
       - "품질 관리: 체계별 단위 시험 3,400여 개, 기준점 스냅샷 비교, 원 시스템 화면 대조, LLM 판단의 반복 측정 합격선 · 운영 모델 짝 측정"
-      - "로컬 LLM 서빙을 Ollama → vLLM(OpenAI 호환)으로 전환: 생성 속도 21.7 → 74 tok/s, 의도 분류 5.5~7.6초 → 1.4~2.8초"
+      - "로컬 LLM 서빙을 Ollama → vLLM(OpenAI 호환)으로 전환. Gemma 4 E4B는 4비트 AWQ 대신 원본을 써서 생성 속도 21.7 → 74 tok/s, 의도 분류 5.5~7.6초 → 1.4~2.8초"
       - "사내 V100에서 Gemma 4 26B(4비트) 서빙 최적화: 생성 1토큰 4.2초 → 35 tok/s, 1.7만 토큰 입력 16분 넘게 미완료 → 첫 토큰 7.95초(V100 전용 vLLM 포크 · KV fp16), 8명 동시 응답 13.4 → 7.6초"
       - "문서 RAG(문서 관리 서비스 · Milvus · Rerank), 역할 기반 문서·기능 권한, 한국어·영어 질의, 음성 질의응답(Whisper STT → 에이전트 → TTS 낭독)"
       - "폐쇄망 단독 제품 패키징: Docker Compose(MongoDB · Milvus · MinIO · etcd), 이미지 버전 잠금 · 오프라인 설치 스크립트 · 헬스체크, Node.js 등 보안 취약점(CVE) 대응"
-      - "코딩 에이전트(Claude Code · Codex) 중심 개발: 구현 · 교차 리뷰 · 측정 역할 분리, 실수 원장 329건을 시험 · 규칙으로 바꿔 재발 방지"
+      - "코딩 에이전트(Claude Code · Codex) 중심 개발: 구현 · 교차 리뷰 · 측정 역할 분리, 실수 329건을 기록하고 시험 · 규칙으로 바꿔 재발 방지"
     stack: [Python, FastAPI, LangGraph, Gemma, vLLM, Ollama, RAG, Milvus, Rerank, MongoDB, Oracle, MariaDB, Nuxt(Vue3), Docker Compose]
     posts:
-      - { title: "코딩 에이전트와 두 달 반, 실수 329건을 장부에 적어 보니", url: /2026/12/21/coding-agent-mistake-ledger.html }
-      - { title: "폐쇄망 Docker Compose 제품 하루 운영기", url: /2026/12/21/closed-network-compose-ops.html }
+      - { title: "V100에서 vLLM으로 Gemma 4 26B 실행 시 느린 문제", url: /2026/12/22/vllm-v100-gemma4-slow.html }
+      - { title: "챗봇에서 이어서 질문할 때만 30초 걸리는 문제", url: /2026/12/22/vllm-followup-slow.html }
+      - { title: "Text-to-SQL, LLM이 만든 SQL 검사하기", url: /2026/12/22/text-to-sql.html }
+      - { title: "DB에 있는 프롬프트 파일로 관리하기", url: /2026/12/22/prompt-files.html }
+      - { title: "claude code가 자주 하는 실수와 CLAUDE.md 작성", url: /2026/12/22/claude-code-mistakes.html }
       - { title: "Orca 워크스페이스 · 멀티 에이전트 오케스트레이션 정리", url: /2026/11/30/orca-workspace-orchestration.html }
 
   - title: Fitory — 운동 기록 앱

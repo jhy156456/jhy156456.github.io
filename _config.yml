@@ -26,6 +26,7 @@ future: true
 # Plugins (previously gems:)
 plugins:
   - jekyll-paginate-v2
+  - jekyll-redirect-from
 
 links:
   - name: 홈
